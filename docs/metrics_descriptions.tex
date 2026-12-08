@@ -1,0 +1,645 @@
+% =============================================================================
+% Metric descriptions for all 60 network measures
+% Auto-generated from metrics_overview.csv + Obsidian paper notes
+% Organisation: one \paragraph per metric, grouped by category.
+% Format:  prose description with \citep{}
+%          % "verbatim quote" \citep{key}
+% =============================================================================
+
+\subsection*{Static measures}
+
+\paragraph{Density}
+Network density $D = \sum_{i \neq j} A_{ij} \big/ N(N-1)$ is the fraction of all possible directed
+edges that are present \citep{rubinov_2010_complex}.
+When all graphs are constructed at a fixed target density this quantity is constant by design and
+carries no discriminating information; it is computed here as a sanity check.
+% "Degree: number of links connected to a node" \citep{rubinov_2010_complex}
+
+
+\paragraph{Average clustering coefficient}
+The average clustering coefficient $\bar{C} = N^{-1}\sum_i C_i$, where
+$C_i = 2t_i / [k_i(k_i-1)]$ counts the fraction of a node's neighbours that are also connected to
+each other, quantifies the prevalence of locally dense, triangular motifs \citep{watts_1998_collective}.
+High clustering relative to a degree-matched random graph is a defining feature of small-world
+organisation; brain networks consistently show elevated clustering compared with random baselines
+\citep{bullmore_2009_complex}.
+% "many biological, technological and social networks lie somewhere between these two extremes"
+%     \citep{watts_1998_collective}
+
+
+\paragraph{Average degree}
+The mean degree $\bar{k} = 2|E|/N$ counts the average number of connections per node.
+For undirected binary graphs with fixed node count and fixed density, $\bar{k} = D(N-1)$ is a
+linear function of density and therefore constant across all networks in the same experiment;
+it is retained only for completeness \citep{rubinov_2010_complex}.
+% "Degree: number of links connected to a node" \citep{rubinov_2010_complex}
+
+
+\paragraph{Degree assortativity}
+Degree assortativity $r$ is the Pearson correlation of the degrees of the two endpoints across all
+edges; $r > 0$ indicates that high-degree hubs preferentially connect to other hubs (assortative),
+while $r < 0$ — typical of biological networks — indicates that hubs connect to low-degree
+periphery nodes (disassortative) \citep{newman_2002_assortative}.
+Disassortativity is a robust structural signature of brain connectomes that influences both
+robustness and the speed of dynamical processes \citep{bullmore_2009_complex}.
+% "A network is said to show assortative mixing if the nodes in the network that have many
+%  connections tend to be connected to other nodes with many connections"
+%     \citep{newman_2002_assortative}
+
+
+\paragraph{Modularity}
+Newman--Girvan modularity $Q$ measures the fraction of edges that fall within communities minus the
+expected fraction under a null model of random wiring with preserved degrees,
+optimised over all possible community partitions \citep{girvan_2002_community}.
+High modularity implies a network organised into internally dense and externally sparse modules,
+a structural configuration broadly associated with functional segregation in the brain
+\citep{bullmore_2009_complex}.
+% "network nodes are joined together in tightly knit groups, between which there are only
+%  looser connections" \citep{girvan_2002_community}
+
+
+\paragraph{Characteristic path length}
+The characteristic path length $L = \frac{1}{N(N-1)} \sum_{i \neq j} d_{ij}$, where $d_{ij}$ is
+the hop-count shortest path, summarises how quickly information can traverse the network in the
+fewest steps \citep{watts_1998_collective}.
+Short path length relative to a random graph is the second defining feature of small-world
+topology; it is closely (inversely) related to global efficiency and the two are not jointly
+informative \citep{latora_2001_efficient}.
+% "many biological, technological and social networks lie somewhere between these two extremes"
+%     \citep{watts_1998_collective}
+
+
+\paragraph{Transitivity}
+Transitivity $T = 3 \times \text{triangles} / \text{connected triples}$ is the global fraction of
+connected triples that close into triangles, providing a single network-level counterpart to the
+node-averaged clustering coefficient \citep{rubinov_2010_complex}.
+It is closely correlated with average clustering and adds little independent information; it is
+included for completeness.
+% "Number of triangles: a basis for measuring segregation" \citep{rubinov_2010_complex}
+
+
+\paragraph{Wiring cost}
+Wiring cost is the mean Euclidean distance of all edges, $\bar{d}_E = |E|^{-1}\sum_{(i,j)\in E} d_{ij}^{\text{phys}}$,
+and quantifies the spatial embedding cost of the network's connectivity \citep{bullmore_2012_economy}.
+Brain networks are hypothesised to negotiate a trade-off between minimising this cost and
+maximising topological value; generative network models explicitly balance a penalty on long-range
+connections against a reward for forming topologically useful edges \citep{bullmore_2012_economy}.
+% "brain organization is shaped by an economic trade-off between minimizing costs and allowing
+%  the emergence of adaptively valuable topological patterns" \citep{bullmore_2012_economy}
+
+
+\paragraph{Shortest path distance}
+The all-pairs shortest path matrix $\{d_{ij}\}$ is computed via breadth-first search on the binary
+adjacency; its mean recovers the characteristic path length on the full graph (rather than the
+largest connected component) and its standard deviation quantifies path-length heterogeneity.
+This measure is closely related to global efficiency and characteristic path length and is
+therefore largely redundant with those quantities \citep{rubinov_2010_complex}.
+% "Shortest path length: a basis for measuring integration" \citep{rubinov_2010_complex}
+
+
+\paragraph{Structural complexity}
+Structural complexity is the normalised entropy of the singular value spectrum of the adjacency
+matrix, $\mathcal{H} = -\sum_i \tilde{\sigma}_i \log \tilde{\sigma}_i$ where
+$\tilde{\sigma}_i = \sigma_i / \sum_j \sigma_j$, and captures how evenly distributed the
+network's information content is across orthogonal components.
+High complexity indicates no single dominant mode (diffuse information distribution); low
+complexity indicates hub-dominated or lattice-like structure.
+% "Complex network analysis aims to characterize these brain networks with a small number of
+%  neurobiologically meaningful and easily computable measures" \citep{rubinov_2010_complex}
+
+
+\paragraph{Number of connected components}
+The number of connected components counts disconnected subgraphs; a fully connected network has
+exactly one component \citep{rubinov_2010_complex}.
+For empirical brain connectomes thresholded to a fixed density this value is nearly always one;
+it is included as a data-quality diagnostic rather than a substantive network descriptor.
+% "Complex network measures of brain connectivity: Uses and interpretations"
+%     \citep{rubinov_2010_complex}
+
+
+\paragraph{Omega}
+The small-world coefficient $\omega = C_\text{rand}/C - L/L_\text{rand}$ combines average
+clustering and characteristic path length into a single normalised index, where
+$\omega \approx 0$ indicates small-world topology, $\omega \to 1$ random topology, and
+$\omega \to -1$ lattice-like topology \citep{watts_1998_collective}.
+Because $\omega$ is a composite of two measures that are each individually included, it does not
+add independent information and its interpretation depends on the choice of null model.
+% "many biological, technological and social networks lie somewhere between these two extremes"
+%     \citep{watts_1998_collective}
+
+
+\paragraph{Topological distance}
+Topological distance is the mean and standard deviation of the matrix of effective graph distances
+computed via the Kaysonian communicability kernel, providing a weighted-path complement to
+hop-count shortest path length.
+It is conceptually adjacent to resistance distance and characteristic path length; its primary
+use is in the Kayson generative network model pipeline \citep{bullmore_2012_economy}.
+% "negotiate a tradeoff between competitive criteria of minimizing wiring cost and maximizing
+%  adaptive value" \citep{bullmore_2012_economy}
+
+
+\paragraph{Resistance distance}
+The effective resistance between nodes $i$ and $j$, $\Omega_{ij} = (L^\dagger)_{ii} + (L^\dagger)_{jj} - 2(L^\dagger)_{ij}$
+where $L^\dagger$ is the Moore--Penrose pseudoinverse of the graph Laplacian, integrates
+contributions from all parallel paths between two nodes rather than only the shortest path
+\citep{monnig_2017_resistance}.
+The mean resistance distance is therefore sensitive to the richness of the parallel-path structure
+and provides information complementary to global efficiency.
+% "family of distances that can be tuned to quantify structural changes occurring on a graph
+%  at different scales: from the local scale formed by the neighbors of each vertex, to the
+%  largest scale that quantifies the connections between clusters" \citep{monnig_2017_resistance}
+
+
+\paragraph{Degree Gini coefficient}
+The Gini coefficient of the degree sequence, $G = (2\sum_i i\, k_{(i)}) / (N \sum_j k_j) - (N+1)/N$
+(indices in ascending degree order), measures the inequality of the degree distribution on a scale
+from 0 (perfectly uniform) to 1 (single hub) \citep{rubinov_2010_complex}.
+Unlike mean degree or density, the Gini coefficient is informative even when density is fixed,
+because it captures how heterogeneously connections are distributed across nodes.
+% "Degree: number of links connected to a node" \citep{rubinov_2010_complex}
+
+
+\paragraph{Proportion of long-range connections}
+The proportion of long-range connections is the fraction of edges whose Euclidean length exceeds a
+fixed percentile threshold of the empirical distance distribution; it captures the shape of the
+connection-length distribution beyond what mean wiring cost alone reveals \citep{bullmore_2012_economy}.
+It is spatially complementary to wiring cost: wiring cost summarises the mean, while this measure
+captures the tail.
+% "spatially embedded" networks must balance wiring cost against long-range topological value
+%     \citep{bullmore_2012_economy}
+
+
+\paragraph{Directed simplices}
+A directed $k$-simplex is an ordered set of $k{+}1$ nodes forming a fully connected directed clique;
+counting simplices of each order quantifies the prevalence of higher-order feedforward motifs that
+pairwise connectivity alone cannot detect \citep{giusti_2016_twos}.
+Directed simplex counts have been proposed as a topological characterisation of the structural
+skeleton that shapes neural dynamics and computation.
+% "we describe a generalization of graphs that overcomes these limitations, thereby offering a
+%  broad range of new possibilities in terms of modeling and measuring neural phenomena"
+%     \citep{giusti_2016_twos}
+
+
+% =============================================================================
+\subsection*{Dynamic measures}
+
+\paragraph{Spectral radius}
+The spectral radius $\rho(A) = \max_i |\lambda_i|$ is the largest eigenvalue magnitude of the
+adjacency matrix.
+In echo state network theory it governs the edge of stability: reservoirs with $\rho < 1$ have a
+contracting state space (fading memory) and those with $\rho > 1$ are potentially unstable; the
+echo state property and memory capacity are maximised near $\rho \approx 1$ \citep{jaeger_2001_short}.
+% "MC $\leq N$ for networks with linear output neurons and i.i.d.\ input" \citep{jaeger_2001_short}
+
+
+\paragraph{Spectral gap}
+The spectral gap $\Delta = \lambda_1 - \lambda_2$ (gap between the two largest adjacency
+eigenvalues) controls the mixing time of random walks on the graph and bounds the
+synchronisability of coupled oscillators \citep{bullmore_2009_complex}.
+A larger spectral gap indicates faster convergence to stationarity and a wider range of coupling
+strengths over which synchrony is achievable.
+% "The topology, synchronizability and other dynamic properties of functional networks are
+%  strongly affected by small-world and other metrics of structural connectivity"
+%     \citep{bullmore_2009_complex}
+
+
+\paragraph{Spectral gap (Fatemeh)}
+This is an exact duplicate of the spectral gap computed via an alternative code path; results
+are identical.
+% "The topology, synchronizability and other dynamic properties of functional networks are
+%  strongly affected by small-world and other metrics of structural connectivity"
+%     \citep{bullmore_2009_complex}
+
+
+\paragraph{Global efficiency}
+Global efficiency $E_\text{glob} = \frac{1}{N(N-1)}\sum_{i \neq j} d_{ij}^{-1}$, the mean
+inverse shortest path length, measures how efficiently information can be routed across the
+full network, including disconnected graphs where infinite path lengths are simply excluded
+\citep{latora_2001_efficient}.
+It is the primary scalar summary of network integration and is preferred over characteristic path
+length because it is well-defined for disconnected graphs.
+% "small-world networks are seen as systems that are both globally and locally efficient"
+%     \citep{latora_2001_efficient}
+
+
+\paragraph{Diffusion efficiency}
+Diffusion efficiency quantifies information exchange under a diffusion (random-walk) communication
+model rather than shortest-path routing, using effective graph distances derived from the
+commute-time (resistance-based) kernel \citep{avena-koenigsberger_2018_communication}.
+It complements global efficiency by measuring communication under a biologically plausible
+local-routing regime.
+% "Different aspects of network topology imply different communication mechanisms, from
+%  routing of information through shortest paths to alternative models that involve spreading,
+%  diffusion and broadcasting" \citep{avena-koenigsberger_2018_communication}
+
+
+\paragraph{Propagation efficiency}
+Propagation efficiency is the reciprocal of the mean propagation distance, a measure of how
+quickly activity spreads across the network under a diffusion-like process \citep{avena-koenigsberger_2019_spectrum}.
+It is conceptually similar to global efficiency and diffusion efficiency; because all three
+measures covary under most perturbations to the graph, only one is needed in a reduced feature set.
+% "Communication of signals among nodes in a complex network poses fundamental problems of
+%  efficiency and cost" \citep{avena-koenigsberger_2019_spectrum}
+
+
+\paragraph{Network control theory: average controllability}
+Average controllability, defined as $\text{Tr}(W_K) = \text{Tr}\!\big(\sum_{t=0}^{\infty} A^t B_K B_K^\top A^{t\top}\big)$
+for a set of control nodes $K$, quantifies the mean energy required to move the network to any
+target state from a given initial state \citep{gu_2015_controllability}.
+Densely connected hub regions show high average controllability (easily reachable states), while
+weakly connected peripheral regions show low average controllability; the standard deviation of
+node-level controllability across nodes captures the heterogeneity of this distribution.
+% "Average controllability of a network equals the average input energy from a set of control
+%  nodes and over all possible target states" \citep{gu_2015_controllability}
+
+
+\paragraph{Network control theory: control energies}
+Control energies are the minimum energy costs $E_\text{min} = \|u^*\|_2^2$ computed via the
+controllability Gramian for specific source--target state transitions \citep{gu_2015_controllability}.
+They provide a more targeted measure of controllability than average controllability, at the cost
+of requiring a specified target state.
+% "we adopt Trace($W_K$) as a measure of average controllability" \citep{gu_2015_controllability}
+
+
+\paragraph{Metastability}
+Metastability is quantified here as the standard deviation of the Kuramoto order parameter $r(t)$
+over time, maximised over a sweep of coupling strengths $K$; it measures how much the system
+fluctuates between synchronised and desynchronised states rather than settling into either
+\citep{tognoli_2014_metastable}.
+A network near a phase transition exhibits maximum metastability, and this balance between
+integration and segregation has been proposed as a hallmark of healthy brain dynamics.
+% "Tendencies for brain regions to express their individual autonomy and specialized functions
+%  (segregation, modularity) coexist with tendencies to couple and coordinate globally for
+%  multiple functions (integration)" \citep{tognoli_2014_metastable}
+
+
+\paragraph{Synchronisability eigenratio}
+The eigenratio $R = \lambda_N / \lambda_2$ of the graph Laplacian defines the master stability
+function condition for synchronisability: a network of coupled identical oscillators can
+synchronise for coupling strengths $K \in (\alpha_1/\lambda_2,\; \alpha_2/\lambda_N)$, so a
+smaller $R$ implies a wider synchronisation window \citep{bullmore_2009_complex}.
+% "The topology, synchronizability and other dynamic properties of functional networks are
+%  strongly affected by small-world and other metrics of structural connectivity"
+%     \citep{bullmore_2009_complex}
+
+
+\paragraph{Algebraic connectivity (NetworkX)}
+The algebraic connectivity (Fiedler value) $\lambda_2(L)$ is the second-smallest eigenvalue of
+the graph Laplacian; it lower-bounds vertex connectivity and controls the speed of consensus and
+diffusion on the network.
+This is identical to the $\lambda_2$ output of the synchronisability eigenratio computation and
+is therefore redundant with that measure \citep{bullmore_2009_complex}.
+% "The topology, synchronizability and other dynamic properties of functional networks are
+%  strongly affected by small-world and other metrics of structural connectivity"
+%     \citep{bullmore_2009_complex}
+
+
+\paragraph{Kuramoto synchronisation (single coupling)}
+The Kuramoto order parameter $r = N^{-1}|\sum_j e^{i\theta_j}|$ evaluated at a single fixed
+coupling $K=1$ gives a snapshot of how closely the oscillator phases are aligned at one operating
+point \citep{tognoli_2014_metastable}.
+Because it samples only a single coupling value it is less informative than the full coupling sweep
+used in the metastability and averaged synchronisation measures.
+% "Neural ensembles oscillate across a broad range of frequencies and are transiently coupled or
+%  `bound' together when people attend to a stimulus, perceive, think and act"
+%     \citep{tognoli_2014_metastable}
+
+
+\paragraph{Averaged Kuramoto synchronisation}
+Averaged Kuramoto synchronisation is the mean and standard deviation of $r$ computed across a
+sweep of coupling strengths, providing a more complete picture of the synchronisation curve than
+a single-$K$ measurement \citep{tognoli_2014_metastable}.
+The standard deviation of $r$ over time at each coupling value is the metastability estimate
+computed in the \textit{novel metastability} measure above; the two are closely related.
+% "Coordination Dynamics proposes a mechanism called metastability"
+%     \citep{tognoli_2014_metastable}
+
+
+\paragraph{Community synchronisation vulnerability}
+Community synchronisation vulnerability quantifies the degree to which the network's modular
+structure destabilises inter-community phase locking under the Kuramoto model; networks with
+strong modularity and weak inter-community coupling are more vulnerable \citep{tognoli_2014_metastable}.
+This measure has no direct equivalent in the other included metrics.
+% "Tendencies for brain regions to express their individual autonomy and specialized functions
+%  (segregation, modularity) coexist with tendencies to couple and coordinate globally"
+%     \citep{tognoli_2014_metastable}
+
+
+\paragraph{Participation coefficient (dynamic version)}
+The participation coefficient $P_i = 1 - \sum_s (k_{is}/k_i)^2$ measures how evenly node $i$
+distributes its connections across detected communities; $P_i \approx 0$ indicates a provincial
+hub and $P_i \approx 1$ a connector hub \citep{guimera_2005_functional}.
+This implementation uses a stochastic Louvain partition without a fixed seed and returns only mean
+and standard deviation; it is the inferior counterpart to the fixed-seed version in the
+\textit{further measures} category.
+% "metabolites that participate in only a few reactions but that connect different modules are
+%  more conserved than hubs whose links are mostly within a single module"
+%     \citep{guimera_2005_functional}
+
+
+\paragraph{Departure from normality}
+The departure from normality $\delta = \|A\|_F^2 - \sum_i |\lambda_i|^2$ measures how far the
+matrix is from normality ($AA^\top = A^\top A$); non-normal matrices exhibit transient
+amplification of perturbations even when all eigenvalues are stable.
+This version uses a numerically less stable direct formula; the Schur decomposition variant
+below is preferred.
+% "the implications of real brain networks topologies on machine learning tasks have been
+%  barely explored" \citep{damicelli_2022_braina}
+
+
+\paragraph{Departure from normality (Schur)}
+Non-normality via Schur decomposition: $\delta = \|A\|_F^2 - \|\text{diag}(T)\|_2^2$, where $T$
+is the upper triangular Schur factor of $A = QTQ^*$, is numerically more stable than the
+direct formula and is the preferred version \citep{damicelli_2022_braina}.
+High departure from normality indicates strong transient dynamics — the network can briefly
+amplify perturbations even in the asymptotically stable regime.
+% "biologically inspired networks perform as well as classical echo state networks, provided a
+%  minimum level of randomness and diversity of connections is allowed"
+%     \citep{damicelli_2022_braina}
+
+
+% =============================================================================
+\subsection*{Computational measures}
+
+\paragraph{Kernel rank}
+The kernel rank is the number of eigenvalues of the adjacency matrix whose magnitude exceeds a
+threshold, and estimates the effective dimensionality of the linear state space available to an
+ESN reservoir \citep{busing_2010_connectivity}.
+Its maximum is identical to the spectral radius; the other outputs overlap substantially with
+the effective dimensionality measure.
+% "rank measures that estimate the kernel quality and generalization capabilities of recurrent
+%  networks" \citep{busing_2010_connectivity}
+
+
+\paragraph{Kernel rank (Fatemeh)}
+Fatemeh's variant of kernel rank is computed from ESN reservoir state matrices rather than
+directly from the adjacency eigenspectrum, giving a data-driven estimate of the effective rank
+of the computational kernel \citep{busing_2010_connectivity}.
+It is conceptually distinct from the eigenvalue-based version but largely overlaps with
+effective dimensionality.
+% "rank measures that estimate the kernel quality and generalization capabilities of recurrent
+%  networks" \citep{busing_2010_connectivity}
+
+
+\paragraph{Effective dimensionality}
+Effective dimensionality (participation ratio) $D_\text{eff} = (\sum_i |\lambda_i|)^2 / \sum_i |\lambda_i|^2$
+counts how many eigenvalue modes effectively contribute to the adjacency spectrum; $D_\text{eff} = 1$
+if a single mode dominates, $D_\text{eff} = N$ if all modes contribute equally \citep{dambre_2012_information}.
+Unlike structural complexity (which uses singular values), this uses complex eigenvalue magnitudes
+and therefore captures directed spectral structure.
+% "uncovering universal trade-offs between the non-linearity of the computation and the
+%  system's short-term memory" \citep{dambre_2012_information}
+
+
+\paragraph{Multifunctionality}
+As originally defined, multifunctionality measures the fraction of random binary dichotomies of
+stimuli that are linearly separable from the neural response matrix \citep{rubinov_2010_complex}.
+In the current implementation the adjacency matrix itself is used as the response matrix (columns
+= nodes, rows = other nodes), which is a conceptual misapplication of the measure; the result
+reflects an abstract linear-separability property of the columns of $A$ rather than computational
+versatility in the Rigotti et al.\ sense.
+% "Complex network measures of brain connectivity: Uses and interpretations"
+%     \citep{rubinov_2010_complex}
+
+
+\paragraph{Computational capacity (comprehensive)}
+The comprehensive computational capacity suite runs an ESN reservoir and evaluates linear memory
+capacity (MC), quadratic MC, cubic MC, cross-term MC, state dimensionality, Lyapunov exponent,
+and input separation ratio, providing the most complete single-pass characterisation of reservoir
+computation \citep{dambre_2012_information}.
+% "uncovering universal trade-offs between the non-linearity of the computation and the
+%  system's short-term memory" \citep{dambre_2012_information}
+
+
+\paragraph{Computational capacity (notebook)}
+This is a simplified subset of the comprehensive computational capacity suite, evaluating only
+linear and quadratic memory capacity with ten trials and different hyperparameters
+\citep{dambre_2012_information}.
+It is largely redundant with the comprehensive version and with
+\textit{computational\_capacity\_supplementary\_kayson}.
+% "different modes in which information can be processed" \citep{dambre_2012_information}
+
+
+\paragraph{Computational capacity (notebook, Damicelli hyperparameters)}
+Same implementation as the notebook version but using the validated Damicelli et al.\ 2022
+hyperparameters ($\rho^*=0.99$, $\sigma_\text{in}=10^{-5}$) \citep{damicelli_2022_braina}.
+These settings place the reservoir in a near-linear input regime recommended for comparing across
+connectome architectures.
+% "the implications of real brain networks topologies on concrete machine learning tasks have
+%  been barely explored" \citep{damicelli_2022_braina}
+
+
+\paragraph{Computational capacity (Kayson supplementary, canonical)}
+This is the canonical linear memory capacity implementation: an \texttt{echoes} ESN driven by
+an i.i.d.\ uniform input sequence, with the forgetting-curve $R^2$ accumulated over 40 lags and
+averaged across 100 independent runs, following the framework of \citet{damicelli_2022_braina}.
+The 100-run average gives a stable estimate; the resulting \texttt{mc\_mean} is the recommended
+primary scalar for linear reservoir capacity.
+% "larger reservoir can potentially generate a richer repertoire of features and has more
+%  trainable parameters" \citep{damicelli_2022_braina}
+
+
+\paragraph{Memory capacity (original, 10 runs)}
+Linear memory capacity $\text{MC} = \sum_{k=1}^{K} R^2(\hat{u}(t{-}k), u(t{-}k))$ evaluated
+with the same protocol as the canonical version above but with only 10 runs, yielding noisier
+estimates \citep{damicelli_2022_braina}.
+Prefer the 100-run Kayson supplementary version; this implementation is retained for historical
+consistency.
+% "Each output neuron is trained independently to learn a lagged version of the input"
+%     \citep{damicelli_2022_braina}
+
+
+\paragraph{Nonlinear memory capacity (original)}
+Nonlinear (quadratic) memory capacity $\text{MC}_\text{nl} = \sum_k R^2\!\big(\widehat{u(t{-}k)^2}, u(t{-}k)^2\big)$
+measures the reservoir's ability to compute a nonlinear function of a past input, extending the
+linear MC framework to the quadratic case \citep{dambre_2012_information}.
+% "compute complex nonlinear and spatio-temporal functions of the inputs"
+%     \citep{dambre_2012_information}
+
+
+\paragraph{Memory capacity (cut40, 1000 runs)}
+Same linear MC protocol as the original version, but evaluated on a different input sequence
+(cut40 variant) with 1000 runs for maximum stability \citep{damicelli_2022_braina}.
+The implementation is currently commented out in the codebase; prefer the 100-run canonical
+version.
+% "Each output neuron is trained independently to learn a lagged version of the input"
+%     \citep{damicelli_2022_braina}
+
+
+\paragraph{Nonlinear memory capacity (cut40, 1000 runs)}
+Nonlinear MC on the cut40 input sequence with 1000 runs \citep{dambre_2012_information}.
+Currently commented out; see nonlinear MC original.
+% "compute complex nonlinear and spatio-temporal functions of the inputs"
+%     \citep{dambre_2012_information}
+
+
+\paragraph{Memory capacity (input scaling 0.1)}
+Linear MC evaluated with a higher input scaling ($\sigma_\text{in}=0.1$) and a slow-dynamics
+reservoir (leak rate $\alpha=0.3$), placing the system in a different dynamical regime
+\citep{farkas_2016_computationala}.
+The lower leak rate gives the reservoir a longer intrinsic integration window, testing whether
+network topology interacts differently with slow vs.\ fast reservoir dynamics.
+% "Memory capacity has been previously shown to peak at criticality, when the network switches
+%  from a stable regime to an unstable dynamic regime" \citep{farkas_2016_computationala}
+
+
+\paragraph{Nonlinear memory capacity (input scaling 0.1)}
+Same as above but with quadratic targets; measures nonlinear computation in the slow-dynamics
+regime \citep{dambre_2012_information}.
+% "compute complex nonlinear and spatio-temporal functions of the inputs"
+%     \citep{dambre_2012_information}
+
+
+\paragraph{Repertoire sweep weighted by distances}
+An excitable cellular automaton (quiescent/excited/refractory) is run on a distance-weighted
+adjacency $A^w_{ij} = A_{ij}/(d_{ij}+\epsilon)$ across a sweep of excitability thresholds $T$;
+the number of unique binary activity patterns (repertoire size) peaks at a critical threshold
+$T_c$ \citep{haimovici_2013_brain}.
+The peak size and diversity of patterns at $T_c$ measure the network's capacity to generate a
+diverse repertoire of brain-like activity states.
+% "critical dynamics unfolding on the structural connectivity of the human brain allow the
+%  recovery of many key experimental findings obtained from functional magnetic resonance
+%  imaging" \citep{haimovici_2013_brain}
+
+
+\paragraph{Information processing capacity}
+The information processing capacity (IPC) framework \citep{dambre_2012_information} decomposes
+the total computational capacity of an ESN into orthogonal contributions from polynomial basis
+functions of degree $d \in \{1,2,3\}$ (linear, quadratic, cubic) evaluated at lagged inputs.
+The structural connectivity matrix was used as the recurrent weight matrix $W_\text{res}$,
+spectrally normalised to $\rho^* = 0.9$; reservoir dynamics followed the leaky-integrator rule
+$\mathbf{x}(t{+}1) = (1-\alpha)\,\mathbf{x}(t) + \alpha\,\tanh(W_\text{res}\,\mathbf{x}(t) + W_\text{in}\,u(t))$
+with $\alpha = 0.3$ and input scaling $s = 0.1$, driven by a scalar i.i.d.\ uniform input
+$u(t)\sim\mathcal{U}(0,1)$ \citep{jaeger_2001_short, damicelli_2022_braina}.
+Gram-Schmidt-orthogonalised polynomial bases were constructed on the full input sequence; for
+each target function $z$ (a product of degree-$d$ basis polynomials at a set of delays), the
+individual capacity is the squared projection of the reservoir state space onto $z$,
+$C(z) = \|P\hat{z}\|^2$ where $P$ is the row space of the mean-centred state matrix and
+$\hat{z} = z/\|z\|$ \citep{dambre_2012_information}.
+Maximum delays were 40, 20, and 13 for degrees 1, 2, and 3 respectively; total IPC is the sum
+over all degree--delay combinations and satisfies $\text{IPC}_\text{total} \leq N$.
+The degree-1 term is equivalent to classical linear memory capacity; degrees 2--3 capture
+nonlinear computation beyond mere temporal storage \citep{farkas_2016_computationala}.
+Results were averaged over 20 independent random $W_\text{in}$ draws with a 100-step washout.
+% "uncovering universal trade-offs between the non-linearity of the computation and the
+%  system's short-term memory" \citep{dambre_2012_information}
+
+
+% =============================================================================
+\subsection*{Further measures}
+
+\paragraph{Ollivier--Ricci curvature}
+Ollivier--Ricci curvature of an edge $(x,y)$ is $\kappa(x,y) = 1 - W_1(\mu_x^\alpha, \mu_y^\alpha)/d(x,y)$,
+where $\mu_x^\alpha$ is the $\alpha$-lazy random walk distribution on $x$'s neighbourhood and
+$W_1$ is the Wasserstein-1 (earth mover's) distance; positive curvature indicates a redundant,
+clustered region, and negative curvature a bottleneck \citep{ni_2019_community}.
+Summarising the distribution of edge curvatures identifies where information flow is locally
+unrestricted and where it is structurally constrained.
+% "By considering networks as geometric objects and communities in a network as a geometric
+%  decomposition, we apply curvature and discrete Ricci flow" \citep{ni_2019_community}
+
+
+\paragraph{Rich-club coefficient}
+The rich-club coefficient $\phi(k) = 2E_{>k}/[N_{>k}(N_{>k}-1)]$ measures the density of
+connections among nodes with degree $> k$; normalisation by the mean of 100 degree-preserving
+rewirings yields $\phi_\text{norm}(k) > 1$ wherever high-degree nodes are \emph{more}
+interconnected than chance predicts \citep{vandenheuvel_2011_rich}.
+Rich-club organisation is a hallmark of the human connectome and reflects the existence of a
+densely connected structural core driving global integration
+\citep{bullmore_2012_economy}.
+% "high topological efficiency, robustness, modularity and a `rich club' of connector hubs"
+%     \citep{bullmore_2012_economy}
+
+
+\paragraph{Participation coefficient (further measures)}
+The participation coefficient $P_i = 1 - \sum_s (k_{is}/k_i)^2$, computed with a fixed-seed
+Louvain partition, classifies nodes as provincial hubs ($P \approx 0$) whose connections stay
+within one module or connector hubs ($P \approx 1$) that bridge many modules
+\citep{guimera_2005_functional}.
+The mean $\bar{P}$ and the fraction of connector hubs ($P > 0.62$) are the recommended summary
+scalars; the within-module degree $z$-score is also returned.
+% "metabolites that participate in only a few reactions but that connect different modules are
+%  more conserved than hubs whose links are mostly within a single module"
+%     \citep{guimera_2005_functional}
+
+
+\paragraph{Persistent homology}
+A Vietoris--Rips filtration is constructed on the dissimilarity matrix $D_{ij} = 1/A_{ij}$ for
+connected pairs; persistent homology tracks the birth and death of $H_0$ (connected components)
+and $H_1$ (loops/cycles) features as the filtration threshold varies \citep{giusti_2016_twos}.
+The mean $H_1$ persistence and persistence entropy capture the network's mesoscale cycle structure
+at multiple scales simultaneously; note that for binary adjacency matrices the filtration is
+two-level, reducing sensitivity compared with weighted inputs.
+% "we describe a generalization of graphs that overcomes these limitations, thereby offering a
+%  broad range of new possibilities in terms of modeling and measuring neural phenomena"
+%     \citep{giusti_2016_twos}
+
+
+\paragraph{Targeted attack robustness}
+Robustness is quantified as the area under the curve $S_q$ (fraction of nodes in the largest
+connected component after removing the $q$ highest-degree nodes), the $R$-index of
+\citet{bullmore_2012_economy}.
+A parallel random-failure simulation (10 realisations) provides the baseline $R_\text{rand}$;
+the ratio $R_\text{targ}/R_\text{rand} < 1$ indicates vulnerability to targeted hub removal
+relative to random failure \citep{artime_2024_robustness}.
+% "Complex systems might be severely degraded, to the point of disintegration or systemic
+%  dysfunction" \citep{artime_2024_robustness}
+
+
+\paragraph{Algebraic connectivity (further measures)}
+The Fiedler value $\lambda_2(L)$ and the normalised algebraic connectivity $\hat\lambda_2 = \lambda_2/\lambda_\text{max}$
+are computed via sparse Laplacian eigendecomposition; the ratio $\lambda_2/\lambda_3$ (spectral
+gap of the Laplacian) and the Fiedler bipartition balance are additionally returned.
+The bare Fiedler value is a triple duplicate of the algebraic connectivity computed in the
+dynamic category; the unique outputs are $\hat\lambda_2$ and $\lambda_2/\lambda_3$
+\citep{bullmore_2009_complex}.
+% "The topology, synchronizability and other dynamic properties of functional networks are
+%  strongly affected by small-world and other metrics of structural connectivity"
+%     \citep{bullmore_2009_complex}
+
+
+\paragraph{Basic measures bundle}
+The \texttt{basic\_measures} function wraps a call to \texttt{analyze\_connectomes} from the GNM
+pipeline and returns a subset of standard scalar summaries: average communicability (Estrada
+scaling), global efficiency, modularity, average clustering, average degree, density, transitivity,
+average edge distance, wiring cost, characteristic path length, and two raw rich-club counts
+\citep{estrada_2008_communicability}.
+All measures except average communicability, average edge distance, and the raw rich-club counts
+are individually available in other metric categories; the bundle is included for pipeline
+compatibility rather than as an independent information source.
+% "Thus the consideration of the shortest paths only does not account for the global
+%  communicability of a complex network" \citep{estrada_2008_communicability}
+
+
+\paragraph{Gromov hyperbolicity}
+The Gromov hyperbolicity $\delta^* = \max_{a,b,c,d} (S_\text{max} - S_\text{mid})/2$ over all
+quadruples of distinct nodes (where $S_1 = d(a,b)+d(c,d)$, etc.) measures how tree-like the
+global metric structure is; $\delta^* = 0$ iff the graph is a tree, and larger values indicate
+flatter, more grid-like geometry \citep{artime_2024_robustness}.
+Brain and Internet networks have been reported to be hyperbolic (small $\delta^*$), meaning
+geodesics funnel through a dense core.
+% "Complex networks are ubiquitous: a cell, the human brain, a group of people and the Internet
+%  are all examples of interconnected many-body systems" \citep{artime_2024_robustness}
+
+
+\paragraph{Betweenness centrality}
+The normalised betweenness centrality $b_i = \frac{1}{(N-1)(N-2)}\sum_{s \neq i \neq t} \sigma_{st}(i)/\sigma_{st}$
+counts the fraction of all shortest paths that pass through node $i$, measuring its role as a
+routing bottleneck \citep{rubinov_2010_complex}.
+Its mean $\bar{b}$ and Gini coefficient across nodes are reported; \citet{mousley_2025_topological}
+identified $\bar{b}$ as one of the twelve graph-theory metrics that track lifespan topological
+turning points.
+% "We analysed how 12 graph theory metrics of organization change with age and projected these
+%  data into manifold spaces" \citep{mousley_2025_topological}
+
+
+\paragraph{Local efficiency}
+Local efficiency of node $i$, $E_\text{loc}(i) = E_\text{glob}(G_i)$ where $G_i$ is the subgraph
+induced by $i$'s neighbours, measures how efficiently information flows within the neighbourhood
+when node $i$ itself is removed, capturing fault tolerance and local integration
+\citep{latora_2001_efficient}.
+The graph-level average $E_\text{loc}(G) = N^{-1}\sum_i E_\text{loc}(i)$ is one of the key
+biomarkers of lifespan structural development reported in \citet{mousley_2025_premature}, where
+preterm infants showed significantly lower network efficiency than term-born controls.
+% "reduced connectivity, shorter connection lengths, and lower network efficiency compared to
+%  term-born infants" \citep{mousley_2025_premature}

@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[codz]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments
+.env
+.envrc
+.venv
+venv/
+env/
+ENV/
+
+# Editors / OS
+.DS_Store
+.DS_*
+.vscode/
+.idea/
+
+# Agent tooling and personal scratch (not part of the paper)
+.claude/
+.agents/
+CLAUDE.md
+skills-lock.json
+graphify-out/
+autoresearch/
+zotero_to_obsidian/
+experiments_not_for_git/
+environments_old/
+
+# Analysis in- and outputs live outside the repo; `data/` and `output/` are local
+# symlinks into the pipeline repo that physically holds them (see README).
+/data
+/output
+/figures
+figure_scripts/figures/
+wandb/
+*.wandb
+
+# Scratch prefixes
+X_*
+OLD_*
+*_cache*
+
+# paper_data/ IS tracked on purpose - it is the published dataset.
+docs/agents/
